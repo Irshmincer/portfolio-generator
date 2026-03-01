@@ -1,0 +1,34 @@
+<div class="container">
+
+  <div *ngIf="loading">Loading...</div>
+
+  <div *ngIf="!loading && portfolio" class="card">
+    <h1>{{ portfolio.name }}</h1>
+    <h3>{{ portfolio.title }}</h3>
+
+    <p><b>About:</b></p>
+    <p>{{ portfolio.about }}</p>
+
+    <p><b>Skills:</b></p>
+    <div class="skills">
+      <span *ngFor="let skill of portfolio.skills" class="skill">
+        {{ skill }}
+      </span>
+    </div>
+
+    <div class="links">
+      <a *ngIf="portfolio.github" [href]="portfolio.github" target="_blank">
+        GitHub
+      </a>
+
+      <a *ngIf="portfolio.linkedin" [href]="portfolio.linkedin" target="_blank">
+        LinkedIn
+      </a>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !portfolio">
+    Portfolio not found
+  </div>
+
+</div>

@@ -1,0 +1,25 @@
+<div class="container" *ngIf="portfolio">
+  <div class="card">
+    <h1>{{ portfolio.name }}</h1>
+    <h3>{{ portfolio.title }}</h3>
+
+    <p>{{ portfolio.about }}</p>
+
+    <h4>Skills</h4>
+    <div>
+      <span *ngFor="let skill of portfolio.skills" class="skill">
+        {{ skill }}
+      </span>
+    </div>
+
+    <div style="margin-top:15px;">
+      <a *ngIf="portfolio.github" [href]="portfolio.github" target="_blank">
+        GitHub
+      </a>
+      |
+      <a *ngIf="portfolio.linkedin" [href]="portfolio.linkedin" target="_blank">
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</div>

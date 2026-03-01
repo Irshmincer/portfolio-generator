@@ -1,0 +1,14 @@
+<section class="auth-page">
+  <div class="auth-card">
+    <h1>Login</h1>
+    <p>Sign in with Google to access your dashboard.</p>
+
+    <button type="button" (click)="login()" [disabled]="isLoading">
+      {{ isLoading ? 'Signing in...' : 'Continue with Google' }}
+    </button>
+
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+    }
+  </div>
+</section>

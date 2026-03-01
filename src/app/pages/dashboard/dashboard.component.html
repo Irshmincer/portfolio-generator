@@ -1,0 +1,19 @@
+<div *ngIf="portfolio" class="card" style="margin-top:20px;">
+  <h3>Your Portfolio</h3>
+
+  <p><strong>Name:</strong> {{ portfolio.name }}</p>
+  <p><strong>Title:</strong> {{ portfolio.title }}</p>
+  <p><strong>About:</strong> {{ portfolio.about }}</p>
+
+  <p><strong>Skills:</strong>
+    <span *ngFor="let skill of portfolio.skills">
+      {{ skill }}
+    </span>
+  </p>
+</div>
+
+<button class="primary" routerLink="/portfolio" style="margin-top:15px;">
+  Create / Edit Portfolio
+</button>
+<button (click)="deletePortfolio()">Delete</button>
+<button (click)="openPublic()">View Public Portfolio</button>

@@ -1,0 +1,41 @@
+<div class="container">
+  <div class="card">
+    <h2>Create Portfolio</h2>
+
+    <form (ngSubmit)="savePortfolio()">
+      
+      <div class="form-group">
+        <label>Name</label>
+        <input [(ngModel)]="portfolio.name" name="name" required />
+      </div>
+
+      <div class="form-group">
+        <label>Title</label>
+        <input [(ngModel)]="portfolio.title" name="title" placeholder="Frontend Developer" />
+      </div>
+
+      <div class="form-group">
+        <label>About</label>
+        <textarea [(ngModel)]="portfolio.about" name="about"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Skills (comma separated)</label>
+        <input [(ngModel)]="portfolio.skills" name="skills" />
+      </div>
+
+      <div class="form-group">
+        <label>GitHub</label>
+        <input [(ngModel)]="portfolio.github" name="github" />
+      </div>
+
+      <div class="form-group">
+        <label>LinkedIn</label>
+        <input [(ngModel)]="portfolio.linkedin" name="linkedin" />
+      </div>
+
+      <button type="submit" class="primary">Save Portfolio</button>
+
+    </form>
+  </div>
+</div>
