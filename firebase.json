@@ -15,7 +15,7 @@
     }
   ],
   "hosting": {
-    "public": "dist/portfolio-generator",
+    "public": "dist/portfolio-generator/browser",
     "ignore": [
       "firebase.json",
       "**/.*",
