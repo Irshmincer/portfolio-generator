@@ -57,3 +57,27 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Current Product Flow
+
+This repo is now configured for a free-plan architecture:
+
+1. The user signs in and fills the portfolio form.
+2. Angular saves the data into `portfolios/{uid}` in Firestore.
+3. The app exposes a public portfolio route at `/view/{uid}`.
+4. The dashboard shows and copies the public portfolio URL.
+
+This keeps the product working on Firebase Spark without Cloud Functions or Secret Manager.
+
+## Future Deployment Hook
+
+The future Vercel deployment integration is intentionally isolated in
+[deployment-hook.service.ts](./src/app/services/deployment-hook.service.ts).
+
+For now it returns a disabled state. Later you can replace it with:
+
+- a Firebase Functions implementation on Blaze
+- a separate Node backend
+- a Vercel serverless deployment endpoint
+
+The public portfolio UI does not need to change when that hook is implemented.

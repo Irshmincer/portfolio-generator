@@ -1,19 +1,86 @@
-<div *ngIf="portfolio" class="card" style="margin-top:20px;">
-  <h3>Your Portfolio</h3>
+<section class="dashboard-page">
+  <div class="dashboard-card">
+    <p class="eyebrow">Portfolio Studio</p>
+    <h1>Build once, share instantly.</h1>
+    <p class="lede">
+      Save the user's data in Firestore and render a public portfolio page inside this app.
+      External Vercel deployment stays available as a future hook.
+    </p>
 
-  <p><strong>Name:</strong> {{ portfolio.name }}</p>
-  <p><strong>Title:</strong> {{ portfolio.title }}</p>
-  <p><strong>About:</strong> {{ portfolio.about }}</p>
+    <p *ngIf="errorMessage" class="message error">{{ errorMessage }}</p>
+    <p *ngIf="infoMessage" class="message info">{{ infoMessage }}</p>
 
-  <p><strong>Skills:</strong>
-    <span *ngFor="let skill of portfolio.skills">
-      {{ skill }}
-    </span>
-  </p>
-</div>
+    <div *ngIf="portfolio; else emptyState" class="portfolio-shell">
+      <section class="portfolio-card">
+        <p class="label">Public URL</p>
+        <a class="public-url" [href]="publicUrl" target="_blank" rel="noopener">
+          {{ publicUrl }}
+        </a>
+        <div class="action-row">
+          <button class="primary" routerLink="/portfolio">Edit Portfolio</button>
+          <button class="secondary" (click)="copyPublicLink()">Copy Link</button>
+          <button class="secondary" (click)="openPublic()">Open Public Page</button>
+        </div>
+      </section>
 
-<button class="primary" routerLink="/portfolio" style="margin-top:15px;">
-  Create / Edit Portfolio
-</button>
-<button (click)="deletePortfolio()">Delete</button>
-<button (click)="openPublic()">View Public Portfolio</button>
+      <section class="preview-card">
+        <div class="preview-header">
+          <div>
+            <p class="label">Live Preview</p>
+            <h2>{{ portfolio.name }}</h2>
+            <p class="subtitle">{{ portfolio.title }}</p>
+          </div>
+          <span class="status-pill">Free Plan</span>
+        </div>
+
+        <div class="mini-hero">
+          <div class="mini-avatar" *ngIf="!portfolio.imageDataUrl">{{ initials }}</div>
+          <img *ngIf="portfolio.imageDataUrl" class="mini-avatar-image" [src]="portfolio.imageDataUrl" alt="Profile image" />
+        </div>
+
+        <p class="about">{{ portfolio.intro }}</p>
+        <p class="about" *ngIf="portfolio.experiences?.length">
+          <strong>Experience:</strong> {{ portfolio.experiences[0].role }} {{ portfolio.experiences[0].company ? 'at ' + portfolio.experiences[0].company : '' }}
+        </p>
+        <p class="about" *ngIf="portfolio.objective">
+          <strong>Objective:</strong> {{ portfolio.objective }}
+        </p>
+
+        <div class="skills">
+          <span *ngFor="let skill of portfolio.skills" class="skill-chip">
+            {{ skill }}
+          </span>
+        </div>
+
+        <div class="links">
+          <a *ngIf="portfolio.github" [href]="portfolio.github" target="_blank" rel="noopener">GitHub</a>
+          <a *ngIf="portfolio.linkedin" [href]="portfolio.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </section>
+
+      <section class="future-hook-card">
+        <p class="label">Future Hook</p>
+        <h3>External deployment layer</h3>
+        <p>
+          The app is running in free mode now. A dedicated deployment hook service is already in place
+          for Vercel integration later.
+        </p>
+      </section>
+
+      <div class="danger-row">
+        <button class="danger" (click)="deletePortfolio()">Delete Portfolio</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<ng-template #emptyState>
+  <section class="empty-card">
+    <p class="label">No portfolio yet</p>
+    <h2>Create the first public page</h2>
+    <p>
+      Fill in the user's details and the app will generate a shareable portfolio at the public route.
+    </p>
+    <button class="primary" routerLink="/portfolio">Create Portfolio</button>
+  </section>
+</ng-template>

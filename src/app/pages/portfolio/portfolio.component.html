@@ -1,41 +1,179 @@
-<div class="container">
-  <div class="card">
-    <h2>Create Portfolio</h2>
+<section class="editor-page">
+  <div class="editor-shell">
+    <aside class="editor-sidebar">
+      <p class="eyebrow">Portfolio Editor</p>
+      <h1>Turn resume data into a portfolio.</h1>
+      <p class="lede">
+        Collect structured information from users so the site can render proper sections instead of plain text blocks.
+      </p>
 
-    <form (ngSubmit)="savePortfolio()">
-      
-      <div class="form-group">
-        <label>Name</label>
-        <input [(ngModel)]="portfolio.name" name="name" required />
+      <div class="avatar-panel">
+        <div class="avatar-preview" *ngIf="portfolio.imageDataUrl; else initialsAvatar">
+          <img [src]="portfolio.imageDataUrl" alt="Profile preview" />
+        </div>
+        <ng-template #initialsAvatar>
+          <div class="avatar-fallback">{{ initials }}</div>
+        </ng-template>
+
+        <label class="upload-button">
+          Upload Image
+          <input type="file" accept="image/*" (change)="onImageSelected($event)" />
+        </label>
+        <button type="button" class="ghost-button" *ngIf="portfolio.imageDataUrl" (click)="removeImage()">
+          Remove Image
+        </button>
+        <p class="helper-text">If no image is uploaded, the site uses initials like `UF`.</p>
       </div>
+    </aside>
 
-      <div class="form-group">
-        <label>Title</label>
-        <input [(ngModel)]="portfolio.title" name="title" placeholder="Frontend Developer" />
-      </div>
+    <div class="editor-card">
+      <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
 
-      <div class="form-group">
-        <label>About</label>
-        <textarea [(ngModel)]="portfolio.about" name="about"></textarea>
-      </div>
+      <form #portfolioForm="ngForm" (ngSubmit)="savePortfolio()">
+        <section class="section-card">
+          <h2>Basic Info</h2>
+          <div class="grid two-col">
+            <div class="form-group">
+              <label>Name</label>
+              <input [(ngModel)]="portfolio.name" name="name" required />
+            </div>
+            <div class="form-group">
+              <label>Title</label>
+              <input [(ngModel)]="portfolio.title" name="title" placeholder="Frontend Developer" />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input [(ngModel)]="portfolio.email" name="email" placeholder="name@email.com" />
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input [(ngModel)]="portfolio.phone" name="phone" placeholder="+91 9876543210" />
+            </div>
+            <div class="form-group two-span">
+              <label>Location</label>
+              <input [(ngModel)]="portfolio.location" name="location" placeholder="Chennai, India" />
+            </div>
+          </div>
+        </section>
 
-      <div class="form-group">
-        <label>Skills (comma separated)</label>
-        <input [(ngModel)]="portfolio.skills" name="skills" />
-      </div>
+        <section class="section-card">
+          <h2>Home / About</h2>
+          <div class="form-group">
+            <label>Intro</label>
+            <textarea [(ngModel)]="portfolio.intro" name="intro" placeholder="Short introduction for the hero section."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Objective</label>
+            <textarea [(ngModel)]="portfolio.objective" name="objective" placeholder="Career objective or mission statement."></textarea>
+          </div>
+        </section>
 
-      <div class="form-group">
-        <label>GitHub</label>
-        <input [(ngModel)]="portfolio.github" name="github" />
-      </div>
+        <section class="section-card">
+          <div class="section-head">
+            <h2>Experience</h2>
+            <button type="button" class="ghost-button" (click)="addExperience()">Add Experience</button>
+          </div>
+          <div class="repeat-card" *ngFor="let item of portfolio.experiences; let i = index">
+            <div class="grid two-col">
+              <div class="form-group">
+                <label>Company</label>
+                <input [(ngModel)]="item.company" [name]="'expCompany' + i" />
+              </div>
+              <div class="form-group">
+                <label>Role</label>
+                <input [(ngModel)]="item.role" [name]="'expRole' + i" />
+              </div>
+              <div class="form-group two-span">
+                <label>Period</label>
+                <input [(ngModel)]="item.period" [name]="'expPeriod' + i" placeholder="2021 - Present" />
+              </div>
+              <div class="form-group two-span">
+                <label>Summary</label>
+                <textarea [(ngModel)]="item.summary" [name]="'expSummary' + i"></textarea>
+              </div>
+            </div>
+            <button type="button" class="remove-button" (click)="removeExperience(i)">Remove</button>
+          </div>
+        </section>
 
-      <div class="form-group">
-        <label>LinkedIn</label>
-        <input [(ngModel)]="portfolio.linkedin" name="linkedin" />
-      </div>
+        <section class="section-card">
+          <h2>Skills</h2>
+          <div class="form-group">
+            <label>Skills (comma separated)</label>
+            <input [(ngModel)]="skillsInput" name="skillsInput" placeholder="Angular, TypeScript, Firebase, CSS" />
+          </div>
+        </section>
 
-      <button type="submit" class="primary">Save Portfolio</button>
+        <section class="section-card">
+          <div class="section-head">
+            <h2>Projects</h2>
+            <button type="button" class="ghost-button" (click)="addProject()">Add Project</button>
+          </div>
+          <div class="repeat-card" *ngFor="let item of portfolio.projects; let i = index">
+            <div class="grid two-col">
+              <div class="form-group">
+                <label>Project Name</label>
+                <input [(ngModel)]="item.name" [name]="'projectName' + i" />
+              </div>
+              <div class="form-group">
+                <label>Stack</label>
+                <input [(ngModel)]="item.stack" [name]="'projectStack' + i" />
+              </div>
+              <div class="form-group two-span">
+                <label>Summary</label>
+                <textarea [(ngModel)]="item.summary" [name]="'projectSummary' + i"></textarea>
+              </div>
+              <div class="form-group two-span">
+                <label>Link</label>
+                <input [(ngModel)]="item.link" [name]="'projectLink' + i" />
+              </div>
+            </div>
+            <button type="button" class="remove-button" (click)="removeProject(i)">Remove</button>
+          </div>
+        </section>
 
-    </form>
+        <section class="section-card">
+          <div class="section-head">
+            <h2>Education</h2>
+            <button type="button" class="ghost-button" (click)="addEducation()">Add Education</button>
+          </div>
+          <div class="repeat-card" *ngFor="let item of portfolio.education; let i = index">
+            <div class="grid two-col">
+              <div class="form-group">
+                <label>Institution</label>
+                <input [(ngModel)]="item.institution" [name]="'eduInstitution' + i" />
+              </div>
+              <div class="form-group">
+                <label>Degree</label>
+                <input [(ngModel)]="item.degree" [name]="'eduDegree' + i" />
+              </div>
+              <div class="form-group two-span">
+                <label>Period</label>
+                <input [(ngModel)]="item.period" [name]="'eduPeriod' + i" />
+              </div>
+            </div>
+            <button type="button" class="remove-button" (click)="removeEducation(i)">Remove</button>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <h2>Links</h2>
+          <div class="grid two-col">
+            <div class="form-group">
+              <label>GitHub</label>
+              <input [(ngModel)]="portfolio.github" name="github" />
+            </div>
+            <div class="form-group">
+              <label>LinkedIn</label>
+              <input [(ngModel)]="portfolio.linkedin" name="linkedin" />
+            </div>
+          </div>
+        </section>
+
+        <button type="submit" class="primary" [disabled]="isSaving || portfolioForm.invalid">
+          {{ isSaving ? 'Saving...' : 'Save Portfolio' }}
+        </button>
+      </form>
+    </div>
   </div>
-</div>
+</section>

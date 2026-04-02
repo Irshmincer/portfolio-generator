@@ -23,6 +23,7 @@ export const routes: Routes = [
   },
   {
   path: 'portfolio',
+  canActivate: [authGuard],
   loadComponent: () =>
     import('./pages/portfolio/portfolio.component').then(m => m.PortfolioComponent)
 },
@@ -31,12 +32,6 @@ export const routes: Routes = [
   loadComponent: () =>
     import('./pages/public-view/public-view.component')
       .then(m => m.PublicViewComponent)
-},
-{
-  path: 'view/:uid',
-  loadComponent: () =>
-    import('./pages/public-portfolio/public-portfolio.component')
-      .then(m => m.PublicPortfolioComponent)
 },
   {
     path: '**',

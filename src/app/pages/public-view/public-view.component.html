@@ -1,25 +1,143 @@
-<div class="container" *ngIf="portfolio">
-  <div class="card">
-    <h1>{{ portfolio.name }}</h1>
-    <h3>{{ portfolio.title }}</h3>
+<section class="portfolio-page" *ngIf="!loading && portfolio; else stateBlock">
+  <div class="portfolio-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">P</span>
+        <span>{{ portfolio.name }}</span>
+      </div>
+      <nav class="topnav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#objectives">Objectives</a>
+      </nav>
+    </header>
 
-    <p>{{ portfolio.about }}</p>
+    <section class="hero-panel" id="home">
+      <div class="intro">
+        <p class="eyebrow">Digital Portfolio</p>
+        <h1>{{ portfolio.name }}</h1>
+        <p class="title">{{ portfolio.title }}</p>
+        <p class="about">{{ portfolio.intro }}</p>
 
-    <h4>Skills</h4>
-    <div>
-      <span *ngFor="let skill of portfolio.skills" class="skill">
-        {{ skill }}
-      </span>
-    </div>
+        <div class="action-row">
+          <a *ngIf="portfolio.email" [href]="'mailto:' + portfolio.email">Email Me</a>
+          <a *ngIf="portfolio.github" [href]="portfolio.github" target="_blank" rel="noopener">GitHub</a>
+          <a *ngIf="portfolio.linkedin" [href]="portfolio.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
 
-    <div style="margin-top:15px;">
-      <a *ngIf="portfolio.github" [href]="portfolio.github" target="_blank">
-        GitHub
-      </a>
-      |
-      <a *ngIf="portfolio.linkedin" [href]="portfolio.linkedin" target="_blank">
-        LinkedIn
-      </a>
-    </div>
+      <aside class="hero-meta">
+        <div class="portrait-frame">
+          <div class="portrait-lines"></div>
+          <div class="avatar" *ngIf="!portfolio.imageDataUrl">{{ initials }}</div>
+          <img *ngIf="portfolio.imageDataUrl" class="avatar-image" [src]="portfolio.imageDataUrl" alt="Profile image" />
+          <span class="orb orb-one"></span>
+          <span class="orb orb-two"></span>
+        </div>
+        <div class="meta-card">
+          <p class="meta-label">Experience</p>
+          <p class="meta-value">{{ portfolio.experiences.length || 0 }}</p>
+        </div>
+        <div class="meta-card">
+          <p class="meta-label">Location</p>
+          <p class="meta-value">{{ portfolio.location || 'Remote' }}</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="showcase-grid">
+      <article class="content-card" id="about">
+        <p class="section-label">Profile</p>
+        <h2>About</h2>
+        <p>{{ portfolio.intro }}</p>
+      </article>
+
+      <article class="content-card" id="experience">
+        <p class="section-label">Background</p>
+        <h2>Experience</h2>
+        <div class="stack-list" *ngIf="portfolio.experiences.length; else noExperience">
+          <article class="stack-item" *ngFor="let item of portfolio.experiences">
+            <div class="stack-head">
+              <div>
+                <h3>{{ item.role || item.company }}</h3>
+                <p class="stack-subtitle">{{ item.company }}</p>
+              </div>
+              <span class="stack-period">{{ item.period }}</span>
+            </div>
+            <p>{{ item.summary }}</p>
+          </article>
+        </div>
+        <ng-template #noExperience><p>Experience details will appear here.</p></ng-template>
+      </article>
+
+      <article class="content-card skills-card" id="skills">
+        <p class="section-label">Toolkit</p>
+        <h2>Skills</h2>
+        <div class="skills-grid">
+          <span *ngFor="let skill of portfolio.skills" class="skill-chip">{{ skill }}</span>
+        </div>
+      </article>
+
+      <article class="content-card" id="objectives">
+        <p class="section-label">Direction</p>
+        <h2>Objectives</h2>
+        <p>{{ portfolio.objective || 'Objectives will appear here.' }}</p>
+      </article>
+
+      <article class="content-card">
+        <p class="section-label">Selected Work</p>
+        <h2>Projects</h2>
+        <div class="stack-list" *ngIf="portfolio.projects.length; else noProjects">
+          <article class="stack-item" *ngFor="let item of portfolio.projects">
+            <div class="stack-head">
+              <div>
+                <h3>{{ item.name }}</h3>
+                <p class="stack-subtitle">{{ item.stack }}</p>
+              </div>
+              <a *ngIf="item.link" class="inline-link" [href]="item.link" target="_blank" rel="noopener">Open</a>
+            </div>
+            <p>{{ item.summary }}</p>
+          </article>
+        </div>
+        <ng-template #noProjects><p>Projects will appear here.</p></ng-template>
+      </article>
+
+      <article class="content-card">
+        <p class="section-label">Learning</p>
+        <h2>Education</h2>
+        <div class="stack-list" *ngIf="portfolio.education.length; else noEducation">
+          <article class="stack-item" *ngFor="let item of portfolio.education">
+            <div class="stack-head">
+              <div>
+                <h3>{{ item.degree || item.institution }}</h3>
+                <p class="stack-subtitle">{{ item.institution }}</p>
+              </div>
+              <span class="stack-period">{{ item.period }}</span>
+            </div>
+          </article>
+        </div>
+        <ng-template #noEducation><p>Education details will appear here.</p></ng-template>
+      </article>
+    </section>
   </div>
-</div>
+</section>
+
+<ng-template #stateBlock>
+  <section class="state-page">
+    <div class="state-card" *ngIf="loading; else missingState">
+      <p class="section-label">Loading</p>
+      <h2>Fetching portfolio</h2>
+    </div>
+  </section>
+</ng-template>
+
+<ng-template #missingState>
+  <section class="state-page">
+    <div class="state-card">
+      <p class="section-label">Not Found</p>
+      <h2>This portfolio is not available.</h2>
+    </div>
+  </section>
+</ng-template>
